@@ -1,0 +1,313 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дитковский Юрий — Senior System Analyst</title>
+<meta name="description" content="Senior System Analyst: интеграции, API-контракты, Kafka/EDA, миграции, AI-пайплайны. Проектная работа, B2B, ГПХ.">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#141b24; --muted:#5d6b7a;
+    --accent:#1b3555; --accent2:#2f6fb5; --line:#e1e6ec; --code:#0e1926;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent2)}
+
+  /* hero */
+  .hero{background:radial-gradient(1200px 500px at 15% -10%,#2f6fb5 0%,transparent 60%),linear-gradient(135deg,#101d2e 0%,#1b3555 60%,#22406b 100%);
+    color:#fff;padding:64px 0 52px}
+  .hero h1{margin:0 0 8px;font-size:38px;line-height:1.12;letter-spacing:-.5px}
+  .hero .role{margin:0 0 14px;font-size:17px;font-weight:600;color:#cfe0ff}
+  .hero p.lead{margin:0 0 22px;max-width:640px;font-size:15.5px;color:#e4edfb}
+  .hero .contacts{display:flex;flex-wrap:wrap;gap:10px}
+  .hero .contacts a{display:inline-block;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.32);
+    color:#fff;text-decoration:none;padding:9px 15px;border-radius:9px;font-size:14.5px;font-weight:600}
+  .hero .contacts a:hover{background:rgba(255,255,255,.2)}
+  .hero .meta{font-size:13px;color:#b8cbe8;margin-top:14px}
+
+  main{padding:38px 0 60px}
+  section{margin:0 0 44px}
+  h2{font-size:23px;margin:0 0 16px;letter-spacing:-.2px;color:var(--accent)}
+  h2 .sub{display:block;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:4px}
+
+  /* cases */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 1px 2px rgba(16,32,48,.04)}
+  .card .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--accent2);background:#e9f1fb;border-radius:999px;padding:3px 9px;margin-bottom:10px}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0 0 10px;font-size:14.3px;color:#33414f}
+  .stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .stat{background:#f2f6fb;border:1px solid #e1e9f2;border-radius:8px;padding:5px 9px;font-size:12.4px;font-weight:600;color:#2b3c4e}
+  .note{font-size:13px;color:var(--muted)}
+
+  /* diagrams */
+  .panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;overflow-x:auto}
+  .panel + .panel{margin-top:14px}
+  .panel h4{margin:0 0 8px;font-size:14px;color:var(--accent);font-weight:700}
+  .panel .mermaid{min-width:680px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+
+  pre{background:var(--code);color:#dbe7f5;border-radius:0 0 13px 13px;padding:16px;overflow:auto;font-size:12.5px;line-height:1.5;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+  .filebar{display:flex;align-items:center;justify-content:space-between;background:#0a1520;color:#9fb6cf;
+    border-radius:13px 13px 0 0;padding:9px 14px;font-size:12.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+  .cv-list{display:flex;flex-wrap:wrap;gap:12px}
+  .cv-list a{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;
+    padding:11px 16px;border-radius:10px;font-weight:600;font-size:14.5px}
+  .cv-list a:hover{filter:brightness(1.1)}
+  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
+  @media(max-width:640px){
+    .hero{padding:44px 0 36px}
+    .hero h1{font-size:28px}
+    .hero .role{font-size:15px}
+    pre{font-size:11.4px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Дитковский Юрий</h1>
+    <p class="role">Senior System Analyst · API, Kafka, Enterprise &amp; AI Integrations</p>
+    <p class="lead">Проектирую интеграции, API-контракты, миграции и AI-пайплайны.
+      Работаю на стыке бизнеса и архитектуры: от требований до вывода в прод.
+      Формат: проектная работа / B2B / ГПХ.</p>
+    <div class="contacts">
+      <a href="https://t.me/yura_dit" target="_blank" rel="noopener">Telegram @yura_dit</a>
+      <a href="mailto:iury.ditkovsky@ya.ru">iury.ditkovsky@ya.ru</a>
+    </div>
+    <div class="meta">Удалённо · проектная работа, частичная занятость, B2B, ГПХ · English B2</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="cases">
+    <h2>Что я делал <span class="sub">обезличенно, по подтверждённым фактам — без названий клиентов</span></h2>
+    <div class="cards">
+
+      <article class="card">
+        <span class="tag">Data pipeline</span>
+        <h3>B2B Data Scraping &amp; Enrichment</h3>
+        <p>Собрал B2B-базу из открытых источников (2ГИС, ФНС/РСМП, ЕГРИП, VK, Telegram, сайты):
+          дедупликация, нормализация, обогащение профилей и AI-классификация отзывов.</p>
+        <div class="stats">
+          <span class="stat">4 678 организаций</span>
+          <span class="stat">7 441 контакт</span>
+          <span class="stat">430 сайтов (WHOIS/SEO)</span>
+          <span class="stat">1 931 отзыв</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">ERP / API sync</span>
+        <h3>ERP ↔ Marketplace API Sync</h3>
+        <p>Интеграция ERP с Wildberries и Ozon: карточки, PIM, применение текстов и 3:4-галерей,
+          прайсы и сопоставление номенклатуры (SKU matching).</p>
+        <div class="stats">
+          <span class="stat">32/32 карточек проверено</span>
+          <span class="stat">50 сервисов</span>
+          <span class="stat">WB content API · Ozon pictures API</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">AI platform</span>
+        <h3>Unified AI / MCP Gateway</h3>
+        <p>Единый шлюз к MCP-серверам: локальные и удалённые, LLM-роутинг, редактирование секретов
+          перед логированием, регресс-проверки конфигурации.</p>
+        <div class="stats">
+          <span class="stat">7 stdio MCP</span>
+          <span class="stat">13 remote</span>
+          <span class="stat">4 745 checks PASS</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Audit</span>
+        <h3>Аудит рекламной аналитики</h3>
+        <p>Диагностика кабинета: 85,9% показов — автотаргетинг, а 55–100% «конверсий» оказались
+          технической целью ретаргетинга. Цели починены до принятия решений.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="sample">
+    <h2>Архитектурный пример <span class="sub">Sample Design / учебный пример — не реальный проект, NDA не раскрывает</span></h2>
+
+    <div class="panel">
+      <h4>Order service: идемпотентный API → Transactional Outbox → Kafka → DLQ</h4>
+      <div class="mermaid">
+sequenceDiagram
+    autonumber
+    participant C as Клиент
+    participant A as Orders API
+    participant DB as PostgreSQL
+    participant R as Outbox Relay
+    participant K as Kafka
+    participant W as Consumer
+    participant D as DLQ
+
+    C->>A: POST /orders + Idempotency-Key
+    A->>DB: BEGIN: INSERT order + outbox (одна транзакция)
+    DB-->>A: COMMIT
+    A-->>C: 201 Created orderId
+    R->>DB: poll unpublished outbox
+    R->>K: publish order.created
+    K->>W: consume order.created
+    alt успешная обработка
+        W->>DB: UPDATE order SET status = PAID
+        W->>K: commit offset
+    else ошибка или retry исчерпан
+        W->>D: send to DLQ
+    end
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4>ERD: 5 таблиц (CUSTOMER, ORDER, ORDER_ITEM, PAYMENT, OUTBOX)</h4>
+      <div class="mermaid">
+erDiagram
+    CUSTOMER ||--o{ ORDER : places
+    ORDER ||--|{ ORDER_ITEM : contains
+    ORDER ||--o{ PAYMENT : paid_by
+    ORDER ||--o{ OUTBOX : emits
+
+    CUSTOMER {
+      uuid customer_id PK
+      string name
+      string email
+    }
+    ORDER {
+      uuid order_id PK
+      uuid customer_id FK
+      string status
+      int total_minor
+      timestamp created_at
+    }
+    ORDER_ITEM {
+      uuid item_id PK
+      uuid order_id FK
+      string sku
+      int quantity
+      int price_minor
+    }
+    PAYMENT {
+      uuid payment_id PK
+      uuid order_id FK
+      string provider
+      int amount_minor
+      string state
+    }
+    OUTBOX {
+      uuid event_id PK
+      uuid aggregate_id FK
+      string event_type
+      jsonb payload
+      timestamp published_at
+    }
+      </div>
+    </div>
+
+    <div style="margin-top:14px">
+      <div class="filebar"><span>samples/orders-api.yaml</span><span>OpenAPI 3.0.3 · Sample</span></div>
+      <pre><code>openapi: 3.0.3
+info:
+  title: Orders API — Sample Design
+  version: 1.0.0
+  description: Учебный пример. Идемпотентный API + Transactional Outbox.
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /orders:
+    post:
+      summary: Создать заказ
+      operationId: createOrder
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OrderCreateRequest' }
+      responses:
+        '201': { description: Заказ создан }
+        '200': { description: Идемпотентный повтор }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /orders/{orderId}:
+    get:
+      summary: Получить заказ
+      operationId: getOrder
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: OK }
+        '404': { $ref: '#/components/responses/NotFound' }
+components:
+  schemas:
+    OrderCreateRequest:
+      type: object
+      required: [customerId, items]
+      properties:
+        customerId: { type: string, format: uuid }
+        items:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/OrderItem' }
+    OrderItem:
+      type: object
+      required: [sku, quantity, priceMinor]
+      properties:
+        sku: { type: string }
+        quantity: { type: integer, minimum: 1 }
+        priceMinor: { type: integer, minimum: 1 }
+    Error:
+      type: object
+      required: [code, message, traceId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        traceId: { type: string }</code></pre>
+    </div>
+  </section>
+
+  <section id="cv">
+    <h2>CV <span class="sub">3 версии под разные запросы — A4, 2 страницы, ATS-одноколоночный слой</span></h2>
+    <div class="cv-list">
+      <a href="cv/Ditkovsky_Yury_SA_Core.pdf">CV · Core (SA)</a>
+      <a href="cv/Ditkovsky_Yury_SA_FinTech.pdf">CV · FinTech</a>
+      <a href="cv/Ditkovsky_Yury_SA_AI_Integration.pdf">CV · AI Integration</a>
+    </div>
+    <p class="note" style="margin-top:12px">В веб-версиях нет телефона — только Telegram и email.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Дитковский Юрий · <a href="https://t.me/yura_dit">Telegram @yura_dit</a> · iury.ditkovsky@ya.ru
+    <div class="note" style="margin-top:6px">Sample Design (Orders API / Outbox / DLQ) — учебный пример, не реальный проект и не раскрывает NDA.</div>
+  </div>
+</footer>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+</script>
+</body>
+</html>

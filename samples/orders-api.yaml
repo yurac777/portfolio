@@ -1,0 +1,165 @@
+﻿openapi: 3.0.3
+info:
+  title: Orders API — Sample Design
+  version: 1.0.0
+  description: >
+    Учебный пример (Sample Design, не реальный проект). Показывает контракт
+    сервиса обработки заказов/платежей: идемпотентная операция, единый формат
+    ошибок и асинхронная доставка событий через Transactional Outbox.
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /orders:
+    post:
+      summary: Создать заказ
+      operationId: createOrder
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: >
+            Ключ идемпотентности (UUID). Повторный запрос с тем же ключом
+            возвращает исходный результат и не создаёт второй заказ.
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCreateRequest'
+      responses:
+        '201':
+          description: Заказ создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '200':
+          description: Заказ уже был создан ранее (идемпотентный повтор)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /orders/{orderId}:
+    get:
+      summary: Получить заказ по идентификатору
+      operationId: getOrder
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Текущее состояние заказа
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  schemas:
+    OrderCreateRequest:
+      type: object
+      required: [customerId, items]
+      properties:
+        customerId:
+          type: string
+          format: uuid
+        items:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/OrderItem'
+    OrderItem:
+      type: object
+      required: [sku, quantity, priceMinor]
+      properties:
+        sku:
+          type: string
+          example: SKU-1042
+        quantity:
+          type: integer
+          minimum: 1
+          example: 2
+        priceMinor:
+          type: integer
+          description: Цена в минимальных единицах (копейки), без плавающей точки
+          minimum: 1
+          example: 49900
+    Order:
+      type: object
+      required: [orderId, status, totalMinor, createdAt]
+      properties:
+        orderId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [CREATED, PAID, CANCELLED]
+        totalMinor:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      required: [code, message, traceId]
+      properties:
+        code:
+          type: string
+          example: ORDER_ALREADY_EXISTS
+        message:
+          type: string
+          example: Заказ уже создан с другим Idempotency-Key
+        traceId:
+          type: string
+          example: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+  responses:
+    BadRequest:
+      description: Некорректный запрос
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: VALIDATION_ERROR
+            message: Поле items не может быть пустым
+            traceId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+    NotFound:
+      description: Заказ не найден
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Conflict:
+      description: Конфликт идемпотентности (тот же ключ, другой payload)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unprocessable:
+      description: Бизнес-ошибка (например, неизвестный SKU)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unavailable:
+      description: Сервис временно недоступен, клиент может повторить с тем же Idempotency-Key
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
